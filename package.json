@@ -1,0 +1,13 @@
+{
+  "name": "emilse",
+  "version": "1.0.0",
+  "description": "Sistema de administración de ingresos y egresos para Emilse y el departamento Arenales",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

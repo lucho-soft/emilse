@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administrador</title>
+  <link rel="stylesheet" href="/public/css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="container flex-between">
+      <h1>Panel administrador</h1>
+      <a class="button" href="/">Volver al resumen</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice">
+      Cada egreso marcado como "Departamento Arenales" se descuenta automáticamente de la porción de Gerardo.
+    </div>
+
+    <div class="forms">
+      <div class="card">
+        <h3>Ingreso (jubilación o aporte)</h3>
+        <form id="income-form">
+          <input type="date" id="income-date" name="date" required />
+          <select id="income-actor" name="actor_id"></select>
+          <select id="income-account" name="account_id"></select>
+          <input type="number" name="amount" placeholder="Importe en pesos" required min="0" step="0.01" />
+          <div class="flex-between">
+            <input type="number" id="income-rate" name="dollar_rate" placeholder="Cotización BNA venta" step="0.01" />
+            <small id="rate-label">Tipo de cambio</small>
+          </div>
+          <textarea name="description" placeholder="Detalle"></textarea>
+          <button type="submit">Guardar ingreso</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Egreso</h3>
+        <form id="expense-form">
+          <input type="date" name="date" required />
+          <select id="expense-account" name="account_id"></select>
+          <select name="category">
+            <option value="emilse">Emilse</option>
+            <option value="departamento">Departamento Arenales</option>
+          </select>
+          <input type="number" name="amount" placeholder="Importe" required min="0" step="0.01" />
+          <textarea name="description" placeholder="Detalle"></textarea>
+          <button type="submit">Guardar egreso</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Transferencia entre cuentas</h3>
+        <form id="transfer-form">
+          <input type="date" name="date" required />
+          <select id="transfer-from" name="account_from_id"></select>
+          <select id="transfer-to" name="account_to_id"></select>
+          <input type="number" name="amount" placeholder="Importe" required min="0" step="0.01" />
+          <textarea name="description" placeholder="Detalle"></textarea>
+          <button type="submit">Registrar transferencia</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Ajuste de caja</h3>
+        <form id="adjust-form">
+          <input type="date" name="date" required />
+          <select id="adjust-account" name="account_id"></select>
+          <input type="number" name="amount" placeholder="Importe (+ o -)" required step="0.01" />
+          <textarea name="description" placeholder="Detalle"></textarea>
+          <button type="submit">Aplicar ajuste</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Historial</h2>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Detalle</th>
+            <th>Actor</th>
+            <th>Cuenta origen</th>
+            <th>Cuenta destino</th>
+            <th>Importe</th>
+          </tr>
+        </thead>
+        <tbody id="transactions-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/public/js/admin.js"></script>
+</body>
+</html>
