@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de aportes</title>
+  <link rel="stylesheet" href="/public/css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container flex-between">
+      <h1>Movimientos de Emilse y Departamento Arenales</h1>
+      <a class="button" href="/admin">Panel administrador</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid cards">
+      <div class="card">
+        <h3>Ingresos</h3>
+        <div id="total-ingresos" class="value">$0</div>
+        <small>Total aportado</small>
+      </div>
+      <div class="card">
+        <h3>Egresos</h3>
+        <div id="total-egresos" class="value">$0</div>
+        <small>Gastos totales</small>
+      </div>
+      <div class="card">
+        <h3>Balance</h3>
+        <div id="balance-general" class="value">$0</div>
+        <small>Ingresos - Egresos</small>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Aportes por actor</h2>
+    </div>
+    <div id="actor-balances" class="grid cards"></div>
+
+    <div class="section-title">
+      <h2>Saldo por cuenta</h2>
+    </div>
+    <div id="account-balances" class="grid cards"></div>
+
+    <div class="section-title">
+      <h2>Distribución de gastos</h2>
+    </div>
+    <div class="card">
+      <canvas id="expense-chart"></canvas>
+    </div>
+
+    <div class="section-title">
+      <h2>Gastos de Emilse</h2>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Detalle</th>
+            <th>Cuenta</th>
+            <th>Actor</th>
+            <th>Importe</th>
+          </tr>
+        </thead>
+        <tbody id="table-emilse-body"></tbody>
+      </table>
+    </div>
+
+    <div class="section-title">
+      <h2>Gastos Departamento Arenales</h2>
+    </div>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Detalle</th>
+            <th>Cuenta</th>
+            <th>Actor</th>
+            <th>Importe</th>
+          </tr>
+        </thead>
+        <tbody id="table-depto-body"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="/public/js/app.js"></script>
+</body>
+</html>
