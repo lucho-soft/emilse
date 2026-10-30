@@ -1,0 +1,17 @@
+{
+  "name": "familia-emilse",
+  "version": "2.0.0",
+  "description": "Cuentas de la familia. Una aplicación liviana con Express y SQLite.",
+  "main": "app.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
